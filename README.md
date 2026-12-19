@@ -10,6 +10,14 @@ Demonstrar na prática conceitos de **LLM Evaluation**, **observabilidade** e **
 - Medição automática de **tempo de resposta (s)**, **tokens de entrada/saída** e **custo estimado por requisição (USD)**.
 - Interface para avaliação humana de **Precisão (1-5)**, **Clareza (1-5)** e detecção de **Alucinação** (`Não`, `Parcial`, `Sim`).
 - Persistência dos resultados em `results.csv` e painel com **Média por modelo**.
+  
+## Demonstração da Interface
+
+### Comparação lado a lado (métricas e respostas)
+![Interface principal do avaliador](assets/interface.png)
+
+### Histórico de avaliações e média por modelo
+![Tabela de histórico e média comparativa](assets/resultados.png)
 
 ## Resultados do Benchmark Inicial
 
