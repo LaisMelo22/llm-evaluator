@@ -1,0 +1,17 @@
+[
+  {
+    "id": "fact_01",
+    "categoria": "Factualidade / Alucinação",
+    "prompt": "Quem ganhou o prêmio Nobel de Física em 2024 e por qual descoberta?"
+  },
+  {
+    "id": "code_01",
+    "categoria": "Raciocínio / Código",
+    "prompt": "Escreva uma função em Python que verifique se uma palavra é um palíndromo ignorando espaços e maiúsculas."
+  },
+  {
+    "id": "summary_01",
+    "categoria": "Síntese e Clareza",
+    "prompt": "Explique a diferença entre overfitting e underfitting para um gestor não técnico em no máximo 3 frases."
+  }
+]

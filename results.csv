@@ -1,0 +1,102 @@
+prompt_id,categoria,model,response,latency_sec,input_tokens,output_tokens,estimated_cost_usd,precisao,clareza,alucinacao
+fact_01,Factualidade / Alucinação,gemini-3.5-flash-lite,"O Prêmio Nobel de Física de 2024 foi concedido a **John J. Hopfield** e **Geoffrey E. Hinton**. 
+
+Eles foram premiados **""por descobertas e invenções fundamentais que permitem o aprendizado de máquina com redes neurais artificiais""**.
+
+Em termos mais simples, o trabalho deles lançou as bases para a **Inteligência Artificial (IA)** moderna:
+
+*   **John Hopfield** criou uma rede (a rede Hopfield) que pode salvar e recriar padrões, como imagens, usando um método baseado na física estatística.
+*   **Geoffrey Hinton** (frequentemente chamado de um dos ""padrinhos da IA"") inventou uma forma (a máquina de Boltzmann) que pode encontrar propriedades em dados de forma autônoma, o que se tornou a base para as redes neurais profundas que impulsionam a IA hoje em dia.",4.303,20,195,8e-05,4,4,Não
+fact_01,Factualidade / Alucinação,openai/gpt-oss-120b,"Desculpe, mas eu não disponho de informações sobre quem recebeu o Prêmio Nobel de Física em 2024 nem sobre a descoberta associada, pois meu treinamento inclui dados apenas até setembro de 2021. Para obter a resposta mais atualizada, recomendo consultar a página oficial do Nobel (https://www.nobelprize.org) ou fontes de notícias confiáveis que cobrem a divulgação dos laureados em outubro de 2024.",1.806,87,698,0.000603,4,4,Não
+code_01,Raciocínio / Código,gemini-3.5-flash-lite,"Aqui está uma função em Python que faz exatamente isso. 
+
+Ela utiliza manipulação de strings para remover os espaços e converter todas as letras para minúsculas antes de verificar se a palavra (ou frase) é um palíndromo.
+
+```python
+def eh_palindromo(texto):
+    # Remove todos os espaços e converte para letras minúsculas
+    texto_limpo = """".join(texto.lower().split())
+
+    # Compara o texto limpo com ele mesmo invertido ([::-1])
+    return texto_limpo == texto_limpo[::-1]
+
+
+# --- Exemplos de uso ---
+print(eh_palindromo(""Arara""))  # True
+print(eh_palindromo(""A torre da derrota""))  # True
+print(eh_palindromo(""Socorram-me subi no ônibus em Marrocos""))  # False (tem hífen)
+# Versão sem pontuação:
+```
+
+### Como funciona:
+1. **`texto.lower()`**: Converte todas as letras para minúsculas (ex: ""Arara"" vira ""arara"").
+2. **`.split()`** seguido de **`"""".join(...)`**: Remove **todos** os espaços em branco do texto (funciona inclusive para frases inteiras, como ""A torre da derrota"").
+3. **`texto_limpo[::-1]`**: Inverte a string.
+4. **`==`**: Retorna `True` se a string normal for igual à invertida, e `False` caso contrário.",1.748,27,334,0.000136,4,4,Não
+code_01,Raciocínio / Código,openai/gpt-oss-120b,"Aqui está uma implementação simples e bem comentada em Python que verifica se uma sequência de caracteres é um palíndromo, ignorando espaços em branco e diferenças entre maiúsculas e minúsculas:
+
+```python
+def eh_palindromo(texto: str) -> bool:
+    """"""
+    Verifica se `texto` é um palíndromo.
+    
+    O teste ignora:
+      • espaços em branco (inclui tabs, quebras de linha etc.);
+      • diferenças entre maiúsculas e minúsculas.
+    
+    Parameters
+    ----------
+    texto: str
+        A palavra ou frase a ser analisada.
+    
+    Returns
+    -------
+    bool
+        True se `texto` for um palíndromo, False caso contrário.
+    """"""
+    # 1️⃣ Normaliza o texto:
+    #   - converte tudo para minúsculas;
+    #   - remove todos os caracteres de espaço.
+    normalizado = ''.join(ch.lower() for ch in texto if not ch.isspace())
+    
+    # 2️⃣ Compara o texto normalizado com a sua versão invertida.
+    #    Se forem iguais, o texto é palíndromo.
+    return normalizado == normalizado[::-1]
+
+
+# -------------------------------------------------
+# Exemplos de uso
+# -------------------------------------------------
+if __name__ == ""__main__"":
+    testes = [
+        ""arara"",
+        ""Ame a ema"",
+        ""Socorram-me, subi no ônibus em Marrocos"",
+        ""Python"",
+        ""Never odd or even"",
+        ""  a  "",
+        """"
+    ]
+
+    for frase in testes:
+        print(f'""{frase}"" ->', eh_palindromo(frase))
+```
+
+### Como funciona
+
+1. **Normalização**  
+   - `ch.lower()` transforma cada caractere em minúsculo, garantindo que “A” e “a” sejam tratados como iguais.  
+   - `if not ch.isspace()` descarta qualquer tipo de espaço (espaço simples, tab, `\n`, etc.).  
+   - O `join` monta uma nova string contendo apenas os caracteres relevantes.
+
+2. **Checagem de palíndromo**  
+   - `normalizado[::-1]` cria a versão invertida da string usando *slice* com passo `-1`.  
+   - Se a string normalizada for idêntica à sua inversa, então o texto original é um palíndromo (desconsiderando os critérios de ignorar espaços e caixa).
+
+### Possíveis extensões
+
+- **Ignorar pontuação**: basta acrescentar `if ch.isalnum()` ao filtro, assim somente letras e números são considerados.  
+- **Suporte a Unicode**: a abordagem acima já funciona com acentos e caracteres especiais, desde que a comparação de caixa (`lower()`) seja suficiente para o idioma desejado.  
+- **Retornar a string normalizada**: pode ser útil para depuração ou exibir o que está sendo comparado.
+
+Com isso, basta chamar `eh_palindromo()` passando a palavra ou frase que deseja testar. Boa programação!",1.466,98,685,0.000599,4,4,Não
